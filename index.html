@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FCA Invoice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: white;
+            padding: 24px 32px;
+            border-bottom: 1px solid #e5e5e5;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-circle {
+            width: 48px;
+            height: 48px;
+            border: 3px solid #1a365d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #1a365d;
+            font-size: 14px;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-text-main {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a365d;
+            line-height: 1.2;
+        }
+        
+        .logo-text-sub {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a365d;
+        }
+        
+        .header-info {
+            text-align: right;
+        }
+        
+        .header-info div {
+            color: #4a5568;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .invoice-title-section {
+            padding: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .invoice-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .invoice-meta {
+            text-align: right;
+        }
+        
+        .invoice-date {
+            font-size: 16px;
+            color: #4a5568;
+            margin-bottom: 4px;
+        }
+        
+        .invoice-status {
+            display: inline-block;
+            background: #fbbf24;
+            color: #78350f;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .invoice-project {
+            font-size: 14px;
+            color: #4a5568;
+        }
+        
+        .parties-section {
+            padding: 0 32px 32px 32px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .party {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .party-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+        
+        .party-name {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 4px;
+        }
+        
+        .party-address {
+            color: #4a5568;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .invoice-detail-section {
+            padding: 32px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 20px;
+        }
+        
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+        
+        .invoice-table thead {
+            background: #f7fafc;
+            border-top: 1px solid #e5e5e5;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        
+        .invoice-table th {
+            padding: 12px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4a5568;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .invoice-table td {
+            padding: 16px 12px;
+            color: #2d3748;
+            font-size: 14px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .invoice-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .amount-cell {
+            text-align: right;
+            font-weight: 500;
+        }
+        
+        .detail-cell {
+            max-width: 600px;
+            line-height: 1.5;
+        }
+        
+        .footer-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 16px;
+            background: #f7fafc;
+            border-radius: 6px;
+            margin-bottom: 24px;
+        }
+        
+        .info-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #cbd5e0;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .note-text {
+            font-size: 13px;
+            color: #4a5568;
+            line-height: 1.5;
+        }
+        
+        .totals-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            margin-top: 24px;
+        }
+        
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            min-width: 300px;
+            font-size: 14px;
+        }
+        
+        .total-label {
+            color: #4a5568;
+        }
+        
+        .total-amount {
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .total-final {
+            padding-top: 12px;
+            border-top: 2px solid #e5e5e5;
+            margin-top: 8px;
+        }
+        
+        .total-final .total-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .total-final .total-amount {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+        
+        .tax-exempt {
+            font-size: 12px;
+            color: #4a5568;
+            text-align: right;
+            margin-top: 4px;
+        }
+        
+        .service-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+        
+        .badge-drug-test {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .badge-badging {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .export-buttons {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 12px;
+            z-index: 1000;
+        }
+        
+        .export-btn {
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+        }
+        
+        .export-btn:hover {
+            background: #1d4ed8;
+        }
+        
+        .export-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .export-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+        
+        @media print {
+            .export-buttons {
+                display: none;
+            }
+            
+            body {
+                padding: 0;
+                background: white;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Export Buttons -->
+    <div class="export-buttons">
+        <button class="export-btn" id="pdfBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Download PDF
+        </button>
+        <button class="export-btn" id="printBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            Print
+        </button>
+    </div>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-circle">FCA</div>
+                <div class="logo-text">
+                    <div class="logo-text-main">Field Control</div>
+                    <div class="logo-text-sub">Analytics</div>
+                </div>
+            </div>
+            <div class="header-info">
+                <div><strong>Welch Plumbing - Weekly Invoice</strong></div>
+                <div>February 2026</div>
+            </div>
+        </div>
+        
+        <!-- Invoice Title Section -->
+        <div class="invoice-title-section">
+            <h1 class="invoice-title">Invoice #FCA-0129168</h1>
+            <div class="invoice-meta">
+                <div class="invoice-date">Feb 9, 2026</div>
+                <span class="invoice-status">Pending</span>
+                <div class="invoice-project">Project: Kay Bailey Convention Center</div>
+            </div>
+        </div>
+        
+        <!-- Parties Section -->
+        <div class="parties-section">
+            <div class="party">
+                <div class="party-label">From</div>
+                <div class="party-name">Field Control Analytics</div>
+                <div class="party-address">
+                    12801 N. Stemmons Freeway, Suite 807<br>
+                    Farmers Branch, Texas 75234, USA
+                </div>
+            </div>
+            
+            <div class="party">
+                <div class="party-label">Bill To</div>
+                <div class="party-name">Welch Plumbing</div>
+                <div class="party-address">
+                    4821 Industrial Boulevard<br>
+                    Dallas, Texas 75207
+                </div>
+            </div>
+            
+            <div class="party">
+                <div class="party-label">Ship To</div>
+                <div class="party-name">Kay Bailey Convention Center</div>
+                <div class="party-address">
+                    650 S. Griffin Street<br>
+                    Dallas, Texas 75202
+                </div>
+            </div>
+        </div>
+        
+        <!-- Invoice Detail Section -->
+        <div class="invoice-detail-section">
+            <h2 class="section-title">Invoice Detail</h2>
+            
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th style="width: 100px;">Date</th>
+                        <th style="width: 120px;">Service</th>
+                        <th style="width: 180px;">Company</th>
+                        <th>Detail</th>
+                        <th style="width: 100px; text-align: right;">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Drug Test Line Item -->
+                    <tr>
+                        <td>Feb 5, 2026</td>
+                        <td>
+                            <span class="service-badge badge-drug-test">Drug Test</span>
+                        </td>
+                        <td><strong>Welch Plumbing</strong></td>
+                        <td class="detail-cell">
+                            Worker: <strong>Amiee Smith</strong><br>
+                            Location: FCA Express - Farmers Branch<br>
+                            Test Type: Standard 5-Panel
+                        </td>
+                        <td class="amount-cell">$ 65.00</td>
+                    </tr>
+                    
+                    <!-- Badge Line Item -->
+                    <tr>
+                        <td>Feb 5, 2026</td>
+                        <td>
+                            <span class="service-badge badge-badging">Badging</span>
+                        </td>
+                        <td><strong>Welch Plumbing</strong></td>
+                        <td class="detail-cell">
+                            Worker: <strong>Amiee Smith</strong>, Subcontractor<br>
+                            Printed on Feb 5, 2026, Code: AX07BPQJ
+                        </td>
+                        <td class="amount-cell">$ 12.00</td>
+                    </tr>
+                    
+                    <!-- Additional Drug Test -->
+                    <tr>
+                        <td>Feb 7, 2026</td>
+                        <td>
+                            <span class="service-badge badge-drug-test">Drug Test</span>
+                        </td>
+                        <td><strong>Welch Plumbing</strong></td>
+                        <td class="detail-cell">
+                            Worker: <strong>Marcus Johnson</strong><br>
+                            Location: FCA Express - Farmers Branch<br>
+                            Test Type: Standard 10-Panel
+                        </td>
+                        <td class="amount-cell">$ 85.00</td>
+                    </tr>
+                    
+                    <!-- Badge Line Item -->
+                    <tr>
+                        <td>Feb 7, 2026</td>
+                        <td>
+                            <span class="service-badge badge-badging">Badging</span>
+                        </td>
+                        <td><strong>Welch Plumbing</strong></td>
+                        <td class="detail-cell">
+                            Worker: <strong>Marcus Johnson</strong>, Subcontractor<br>
+                            Printed on Feb 7, 2026, Code: BX12CDEF
+                        </td>
+                        <td class="amount-cell">$ 12.00</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <!-- Footer Note -->
+            <div class="footer-note">
+                <div class="info-icon">i</div>
+                <div class="note-text">
+                    We accept major credit cards subject to a 3% convenience fee (plus any applicable sales and use taxes).<br>
+                    Taxes are calculated based on the Shipping Address.
+                </div>
+            </div>
+            
+            <!-- Totals -->
+            <div class="totals-section">
+                <div class="total-row">
+                    <span class="total-label">Subtotal:</span>
+                    <span class="total-amount">$ 174.00</span>
+                </div>
+                <div class="total-row">
+                    <span class="total-label">Convenience Fee (3%):</span>
+                    <span class="total-amount">$ 5.22</span>
+                </div>
+                <div class="tax-exempt">This company is exempt from paying taxes.</div>
+                <div class="total-row total-final">
+                    <span class="total-label">Total:</span>
+                    <span class="total-amount">$ 179.22</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            const pdfBtn = document.getElementById('pdfBtn');
+            const printBtn = document.getElementById('printBtn');
+            
+            if (pdfBtn) {
+                pdfBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('PDF button clicked');
+                    try {
+                        window.print();
+                    } catch (error) {
+                        console.error('Print error:', error);
+                        alert('Unable to open print dialog. Please try using Ctrl+P (Cmd+P on Mac)');
+                    }
+                });
+            }
+            
+            if (printBtn) {
+                printBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Print button clicked');
+                    try {
+                        window.print();
+                    } catch (error) {
+                        console.error('Print error:', error);
+                        alert('Unable to open print dialog. Please try using Ctrl+P (Cmd+P on Mac)');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
